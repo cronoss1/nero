@@ -1,7 +1,7 @@
 # NERO — Como construir o projeto, passo a passo
 
-**Versão:** 2.0  
-**Status:** Guia de construção  
+**Versão:** 2.0 — Fase 1 concluída (24/12/2026)  
+**Status:** Guia de construção — Fase 1 pronta (`nero.py` no terminal); Fase 2 e 3 a seguir  
 **Base:** `01-DOCUMENTO-COMPLETO.md` (decisões e sugestões)  
 **Finalidade:** Levar o projeto do zero ao aplicativo funcionando, em etapas pequenas, cada uma conferível antes de seguir para a próxima.
 

@@ -1,5 +1,7 @@
 """Rotas de distrações: sites e programas bloqueados."""
 
+import subprocess
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
@@ -15,10 +17,23 @@ class DistractionIn(BaseModel):
 
 
 def _apply(item: dict) -> None:
-    if item["type"] == "site" and item["active"]:
-        blocker.block_site(item["value"])
-    elif item["type"] == "site" and not item["active"]:
-        blocker.unblock_site(item["value"])
+    try:
+        if item["type"] == "site":
+            if item["active"]:
+                blocker.block_site(item["value"])
+            else:
+                blocker.unblock_site(item["value"])
+        elif item["type"] == "programa":
+            if item["active"]:
+                blocker.block_program(item["value"])
+            else:
+                blocker.unblock_program(item["value"])
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Não foi possível aplicar o bloqueio: {exc}. "
+                   "Rode o terminal como administrador.",
+        ) from exc
 
 
 @router.get("")
@@ -38,6 +53,10 @@ def create_distraction(body: DistractionIn):
     value = body.value.strip()
     if not value:
         raise HTTPException(status_code=422, detail="Valor vazio.")
+    if body.type == "site":
+        value = blocker.normalize_domain(value)
+    else:
+        value = blocker.normalize_program(value)
     conn = get_connection()
     try:
         cur = conn.execute(

@@ -18,6 +18,10 @@ app = FastAPI(title="NERO Backend", version="0.1.0")
 @app.on_event("startup")
 def _startup() -> None:
     apply_migrations()
+    from backend.services.blocker import service as blocker
+
+    blocker.start_watcher()
+    blocker.apply_all_active()
 
 
 @app.get("/health")

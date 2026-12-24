@@ -25,9 +25,17 @@ def req(method: str, path: str, body: dict | None = None):
     )
     try:
         with urllib.request.urlopen(request, timeout=90) as resp:
-            return resp.status, json.loads(resp.read() or b"{}")
+            raw = resp.read()
+            try:
+                return resp.status, json.loads(raw or b"{}")
+            except json.JSONDecodeError:
+                return resp.status, {"detail": raw.decode(errors="ignore")[:200]}
     except urllib.error.HTTPError as e:
-        return e.code, json.loads(e.read() or b"{}")
+        raw = e.read()
+        try:
+            return e.code, json.loads(raw or b"{}")
+        except json.JSONDecodeError:
+            return e.code, {"detail": raw.decode(errors="ignore")[:200]}
     except Exception as exc:
         return 0, {"detail": str(exc)}
 
@@ -129,24 +137,81 @@ def chat() -> None:
         print(f"NERO: {answer.get('answer') or answer.get('detail')}")
 
 
-def distractions() -> None:
+def _list_distractions() -> list:
     _, items = req("GET", "/api/v1/distractions")
-    if items:
-        for item in items:
-            print(f"  #{item['id']}  [{item['type']}] {item['value']} "
-                  f"({'ativo' if item['active'] else 'inativo'})")
-    else:
+    if not items:
         print("Nenhuma distração cadastrada.")
-    value = input("Novo site ou programa (vazio = voltar): ").strip()
-    if not value:
-        return
-    kind = input("Tipo (site/programa) [site]: ").strip() or "site"
-    status, item = req("POST", "/api/v1/distractions",
-                        {"type": kind, "value": value})
-    print("Cadastrado!" if status == 201 else f"Erro: {item.get('detail')}")
+    for item in items:
+        print(f"  #{item['id']}  [{item['type']}] {item['value']} "
+              f"({'ativo' if item['active'] else 'inativo'})")
+    return items
+
+
+def distractions() -> None:
+    while True:
+        print("\n--- Distrações ---")
+        _list_distractions()
+        print("1. Adicionar   2. Remover   3. Ativar/Desativar   0. Voltar")
+        choice = input("Escolha: ").strip()
+        if choice == "0":
+            return
+        if choice == "1":
+            value = input("Site ou programa (vazio = voltar): ").strip()
+            if not value:
+                continue
+            kind = input("Tipo (site/programa) [site]: ").strip() or "site"
+            status, item = req("POST", "/api/v1/distractions",
+                              {"type": kind, "value": value})
+            print("Cadastrado!" if status == 201 else f"Erro: {item.get('detail')}")
+        elif choice == "2":
+            raw = input("ID para remover (vazio = voltar): ").strip()
+            if not raw:
+                continue
+            status, _ = req("DELETE", f"/api/v1/distractions/{raw}")
+            print("Removido!" if status == 204 else "ID não encontrado.")
+        elif choice == "3":
+            raw = input("ID para ativar/desativar (vazio = voltar): ").strip()
+            if not raw:
+                continue
+            _, items = req("GET", "/api/v1/distractions")
+            current = next((i for i in items if str(i["id"]) == raw), None)
+            if not current:
+                print("ID não encontrado.")
+                continue
+            status, item = req(
+                "PUT", f"/api/v1/distractions/{raw}?active={not current['active']}")
+            print(f"{'Ativado!' if item.get('active') else 'Desativado!'}"
+                  if status == 200 else f"Erro: {item.get('detail')}")
+        else:
+            print("Opção inválida.")
+
+
+def _is_admin() -> bool:
+    import ctypes
+
+    try:
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except Exception:
+        return False
+
+
+def _elevate() -> bool:
+    """Rela o nero.py como administrador (UAC). Retorna True se relançou."""
+    import ctypes
+    import os
+
+    if os.environ.get("NERO_ELEVATED") == "1" or _is_admin():
+        return False
+    print("Pedindo permissão de administrador (hosts e Firewall)...")
+    ctypes.windll.shell32.ShellExecuteW(
+        None, "runas", sys.executable, f'"{__file__}"', None, 1)
+    os.environ["NERO_ELEVATED"] = "1"
+    return True
 
 
 def main() -> None:
+    if _elevate():
+        return
     procs = ensure_services()
     try:
         while True:

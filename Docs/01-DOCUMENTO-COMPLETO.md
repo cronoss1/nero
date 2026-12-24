@@ -1,7 +1,7 @@
 # NERO — Documento Completo do Projeto
 
-**Versão:** 3.0  
-**Status:** Proposta completa, aguardando aprovação  
+**Versão:** 3.0 — Fase 1 concluída (24/12/2026)  
+**Status:** Fase 1 implementada e testada no terminal (`nero.py`); próximas: Fase 2 (interface simples) e Fase 3 (interface final)  
 **Base:** `writing-block.md` (Documento Base v1.0, aprovado)  
 **Finalidade:** Consolidar tudo o que já foi decidido e sugerir uma solução concreta para cada item que ainda estava faltando, para o projeto poder começar sem travar em decisões.
 

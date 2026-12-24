@@ -1,7 +1,7 @@
 # PROGRESSO — NERO
 
 **Atualizado em:** 24/12/2026
-**Versão atual do sistema:** 0.1 (estrutura + tarefas funcionando)
+**Versão atual do sistema:** 0.1 — Fase 1 concluída (menu no terminal, tarefas, chat, planejador e distrações funcionando)
 **Regra de custo:** zero além das assinaturas de IA já pagas (tudo via OpenCode, voz local)
 
 ---
@@ -20,6 +20,8 @@ respondem por API, sem precisar abrir a janela do Electron.
 - [x] 1.6 `.gitignore`, `README.md`, `git init` e primeiro push no GitHub (`cronoss1/nero`, commit `49b1dee`)
 - [x] 1.7 Tutorial completo de teste da Fase 1 em `Docs/03-TUTORIAL-FASE-1.md`
 - [x] 1.8 Menu interativo no terminal (`nero.py`): tarefas, planejar, chat e distrações, sobe serviços se preciso
+- [x] 1.9 Distrações corrigidas: sites via `hosts` (com `flushdns`), programas via Windows Firewall + vigia, remoção e ativar/desativar no menu; `nero.py` se auto-eleva como administrador
+- [x] 1.10 Documentação atualizada (README, tutoriais e guia do usuário) e push no GitHub
 
 ### Fase 2 — Interface simples completa
 - [ ] 2.1 Páginas `Planejador`, `Nero` (chat), `Distrações` e `Configurações` implementadas
