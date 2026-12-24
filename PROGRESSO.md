@@ -17,7 +17,7 @@ respondem por API, sem precisar abrir a janela do Electron.
 - [x] 1.3 Rotas de chat, planejador, distrações, voz e visão ligadas e testadas via `curl`/`TestClient` (chat responde, planejador gera 6 etapas, captura de tela funciona)
 - [x] 1.4 Comando único em 1 terminal (`start.py`): sobe OpenCode (se preciso) + backend em 8765; conferido com `/health` e `/home/summary`
 - [x] 1.5 Testes automatizados `pytest` no backend (11 testes passando: API de tarefas, home e regras de negócio)
-- [ ] 1.6 `.gitignore`, `README.md`, `git init` e primeiro push no GitHub
+- [x] 1.6 `.gitignore`, `README.md`, `git init` e primeiro push no GitHub (`cronoss1/nero`, commit `49b1dee`)
 
 ### Fase 2 — Interface simples completa
 - [ ] 2.1 Páginas `Planejador`, `Nero` (chat), `Distrações` e `Configurações` implementadas
