@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+.venv/
+
+# Builds
+dist/
+release/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dados locais (banco e logs)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.log
+
+# Ambiente
+.env

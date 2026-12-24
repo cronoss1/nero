@@ -1,0 +1,109 @@
+:root {
+  color-scheme: dark;
+  --bg: #121417;
+  --panel: #1c1f24;
+  --text: #e8eaed;
+  --muted: #9aa0a6;
+  --accent: #8ab4f8;
+  --danger: #f28b82;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--panel);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo { font-size: 24px; font-weight: 700; letter-spacing: 2px; padding: 0 8px 16px; }
+
+.nav-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.nav-item:hover { background: #2a2e35; }
+.nav-item.active { background: var(--accent); color: #0b1220; font-weight: 600; }
+
+.content { flex: 1; padding: 28px 32px; max-width: 1100px; }
+
+.muted { color: var(--muted); }
+.error { color: var(--danger); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+.task-card {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.task-card h3 { margin: 8px 0 4px; }
+.task-card p { margin: 4px 0; color: var(--muted); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #2a2e35;
+}
+
+.priority-urgente { background: #7a1f1f; }
+.priority-alta { background: #8a5a1f; }
+.priority-media { background: #2f4a7a; }
+.priority-baixa { background: #2e5a3a; }
+
+.task-form { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.task-form input, .task-form select, .task-row select {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid #3c4148;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+button {
+  background: var(--accent);
+  color: #0b1220;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  padding: 10px 12px;
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.recommended { margin: 20px 0; }

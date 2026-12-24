@@ -1,0 +1,14 @@
+appId: com.nero.app
+productName: NERO
+directories:
+  output: release
+files:
+  - dist/**/*
+  - package.json
+win:
+  target: nsis
+  sign: false
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
