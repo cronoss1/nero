@@ -26,7 +26,19 @@ def _opencode_up() -> bool:
         return False
 
 
+def _backend_up() -> bool:
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8765/health", timeout=2):
+            return True
+    except Exception:
+        return False
+
+
 def main() -> None:
+    if _backend_up():
+        print("Backend já está rodando em http://127.0.0.1:8765")
+        print("Use outro terminal para os testes (curl).")
+        return
     proc = None
     if not _opencode_up():
         print("Subindo OpenCode...")

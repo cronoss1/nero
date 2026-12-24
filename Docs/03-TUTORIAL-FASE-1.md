@@ -24,8 +24,10 @@ O que acontece:
 2. O backend FastAPI sobe em `http://127.0.0.1:8765`.
 3. `Ctrl+C` encerra os dois.
 
-> Se o backend já estiver rodando, feche-o antes (`Ctrl+C` no terminal
-> dele) — senão a porta 8765 fica ocupada e o `start.py` falha.
+> Se o backend já estiver rodando, o `start.py` avisa
+> "Backend já está rodando" e sai sem erro — use outro terminal para
+> os testes. Se aparecer `Errno 10048` (porta 8765 ocupada), feche o
+> terminal antigo com `Ctrl+C` e rode de novo.
 
 ## 3. Teste rápido (30 segundos)
 
