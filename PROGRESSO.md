@@ -19,6 +19,7 @@ respondem por API, sem precisar abrir a janela do Electron.
 - [x] 1.5 Testes automatizados `pytest` no backend (11 testes passando: API de tarefas, home e regras de negócio)
 - [x] 1.6 `.gitignore`, `README.md`, `git init` e primeiro push no GitHub (`cronoss1/nero`, commit `49b1dee`)
 - [x] 1.7 Tutorial completo de teste da Fase 1 em `Docs/03-TUTORIAL-FASE-1.md`
+- [x] 1.8 Menu interativo no terminal (`nero.py`): tarefas, planejar, chat e distrações, sobe serviços se preciso
 
 ### Fase 2 — Interface simples completa
 - [ ] 2.1 Páginas `Planejador`, `Nero` (chat), `Distrações` e `Configurações` implementadas

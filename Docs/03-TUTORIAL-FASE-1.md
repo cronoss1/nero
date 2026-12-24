@@ -10,7 +10,33 @@ sem abrir a interface do Electron.
 - OpenCode instalado (`opencode --version` deve responder).
 - Pasta do projeto: `C:\Users\Cronoss\Documents\Projeto Nero`.
 
-## 2. Subir tudo em 1 terminal
+## 2. Usar o sistema no terminal (menu interativo)
+
+O jeito mais fácil de usar a Fase 1 é o menu interativo:
+
+```powershell
+cd "C:\Users\Cronoss\Documents\Projeto Nero"
+.\.venv\Scripts\python.exe nero.py
+```
+
+Ele sobe o OpenCode e o backend se preciso e mostra o menu:
+
+```
+=== NERO (terminal) ===
+1. Ver tarefas   2. Criar tarefa   3. Concluir tarefa
+4. Planejar tarefa   5. Conversar com o NERO
+6. Distrações   0. Sair
+```
+
+- **1** lista as tarefas; **2** cria uma (título, prioridade, prazo);
+  **3** conclui uma pelo ID; **4** gera etapas com IA para uma tarefa;
+  **5** abre o chat (digite vazio para voltar); **6** lista e cadastra
+  sites/programas bloqueados; **0** sai.
+
+> Se preferir só subir os serviços (sem menu), use `start.py` — a
+> seção 3 abaixo testa as rotas com `curl`.
+
+## 3. Subir tudo em 1 terminal (só os serviços)
 
 ```powershell
 cd "C:\Users\Cronoss\Documents\Projeto Nero"
@@ -29,14 +55,14 @@ O que acontece:
 > os testes. Se aparecer `Errno 10048` (porta 8765 ocupada), feche o
 > terminal antigo com `Ctrl+C` e rode de novo.
 
-## 3. Teste rápido (30 segundos)
+## 4. Teste rápido (30 segundos)
 
 ```powershell
 curl http://127.0.0.1:8765/health
 # Esperado: {"status":"ok"}
 ```
 
-## 4. Testar as rotas com curl
+## 5. Testar as rotas com curl
 
 ### 4.1 Tarefas
 
@@ -121,7 +147,7 @@ curl http://127.0.0.1:8765/api/v1/settings/opencode/status
 
 Esperado: `{"connected": true, "models": [...]}` com dezenas de modelos.
 
-## 5. Rodar os testes automatizados
+## 6. Rodar os testes automatizados
 
 ```powershell
 cd "C:\Users\Cronoss\Documents\Projeto Nero"
@@ -132,7 +158,7 @@ $env:PYTHONPATH = "."
 Esperado: `11 passed`. Os testes criam e apagam uma tarefa de verdade
 no banco `data/nero.db`.
 
-## 6. Checklist da Fase 1
+## 7. Checklist da Fase 1
 
 - [ ] `start.py` sobe backend + OpenCode em 1 terminal
 - [ ] `GET /health` responde `{"status":"ok"}`
@@ -142,7 +168,7 @@ no banco `data/nero.db`.
 - [ ] `pytest` passa (11 testes)
 - [ ] Push no GitHub: `git push` (repo: `cronoss1/nero`)
 
-## 7. Problemas comuns
+## 8. Problemas comuns
 
 | Sintoma | Causa / solução |
 |---|---|
@@ -153,7 +179,7 @@ no banco `data/nero.db`.
 | `hosts` não grava | Rode o terminal como administrador |
 | Chat responde vazio | Aguarde: o backend faz polling até `finish == "stop"` (pode levar ~20 s) |
 
-## 8. Próximo passo
+## 9. Próximo passo
 
 Fase 2: interface simples completa (páginas Planejador, NERO, Distrações
 e Configurações). Veja `PROGRESSO.md`.
