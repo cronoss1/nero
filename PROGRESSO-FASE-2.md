@@ -1,0 +1,65 @@
+# PROGRESSO — Fase 2 (somente esta fase)
+
+**Atualizado em:** 24/12/2026
+**Status:** Não iniciada — documentação pronta, nenhuma etapa feita ainda
+**Documentação da fase:** `Docs/05-FASE-2.md`
+**Versão atual do sistema:** 0.1 — Fase 1 concluída (menu no terminal)
+**Regra de custo:** zero além das assinaturas de IA já pagas (só OpenCode, voz local)
+
+> Este arquivo guarda **só a Fase 2**. O `PROGRESSO.md` (raiz) continua
+> sendo o plano geral das 3 fases. Ao terminar a Fase 2, marque a
+> Fase 2 como concluída no `PROGRESSO.md` e neste arquivo.
+
+---
+
+## Plano da Fase 2
+
+- [ ] 1. Base da API no frontend (`client.ts`: chat, planejador, distrações, configurações) — **PRÓXIMA**
+- [ ] 2. Página Planejador (gerar plano, ver etapas, marcar/desmarcar)
+- [ ] 3. Página NERO (chat, nova conversa, erro 502 tratado)
+- [ ] 4. Página Distrações (cadastrar, ativar/desativar, remover — como administrador)
+- [ ] 5. Página Configurações (status do OpenCode, modelo, salvar e recarregar)
+- [ ] 6. `main.ts` (Python do `.venv`, remover `backendPath`) e `preload.ts` (handler `nero:ping`)
+- [ ] 7. Ajustes de base: Home (atualizar/tentar de novo) e Tarefas (confirmar ao excluir)
+- [ ] 8. Conferência final: `pytest` (11 testes), `npm run build`, 6 abas conferidas, commit e push
+
+## O que já existe (base da Fase 2 — conferido em 24/12/2026)
+
+- [x] Backend pronto: `/health`, tarefas, home, chat, planejador, distrações, configurações, voz e visão (`backend/main.py`)
+- [x] Home e Tarefas prontas na interface (`src/renderer/pages/Home.tsx`, `Tarefas.tsx`)
+- [x] `client.ts` com tarefas e home (`src/renderer/api/client.ts`)
+- [x] 11 testes `pytest` passando (Fase 1)
+- [x] Documentação da Fase 2 em `Docs/05-FASE-2.md`
+
+## O que falta (resumo)
+
+- [ ] `client.ts` sem chat, planejador, distrações e configurações
+- [ ] Páginas placeholder: Planejador, NERO, Distrações, Configurações
+- [ ] `main.ts` usando `"python"` solto e `backendPath` não usada
+- [ ] `preload.ts` expondo `ping` sem handler no `main.ts`
+
+## Decisões da Fase 2
+
+- Interface simples: sem visual novo, sem avatar, sem notificações (Fase 3).
+- Backend não muda, salvo bug confirmado com `curl`/`pytest`.
+- Voz por microfone (`faster-whisper`) é opcional: só entra se a etapa do
+  chat estiver pronta. `pyttsx3` (falar resposta) também é opcional.
+- Distrações exigem administrador (arquivo `hosts` + Firewall).
+
+## Conferências feitas
+
+- [x] 24/12/2026 — Estado de partida conferido: rotas, páginas, `main.ts`,
+      `preload.ts` e `client.ts` lidos e comparados com o `PROGRESSO.md`.
+
+## Erros encontrados
+
+| Data | Etapa | O que tentou | Erro |
+|---|---|---|---|
+| — | — | — | Nenhum ainda |
+
+## Como retomar
+
+1. Ler este arquivo e `Docs/05-FASE-2.md` (seção 6, passo a passo).
+2. Conferir o que a etapa atual **já existe** antes de recomeçar.
+3. Fazer só a próxima etapa, conferir com o comando indicado e marcar `[x]`
+   na mesma resposta em que começar a seguinte.

@@ -24,6 +24,7 @@ respondem por API, sem precisar abrir a janela do Electron.
 - [x] 1.10 Documentação atualizada (README, tutoriais e guia do usuário) e push no GitHub
 
 ### Fase 2 — Interface simples completa
+Documentação: `Docs/05-FASE-2.md` · Progresso só desta fase: `PROGRESSO-FASE-2.md`
 - [ ] 2.1 Páginas `Planejador`, `Nero` (chat), `Distrações` e `Configurações` implementadas
 - [ ] 2.2 `main.ts`: usar o Python do `.venv` e remover variável `backendPath` não usada
 - [ ] 2.3 `preload.ts`: usar o `ping` ou remover a ponte não usada
