@@ -1,4 +1,4 @@
-import { app, BrowserWindow, Tray, Menu, nativeImage, shell } from "electron";
+import { app, BrowserWindow, Tray, Menu, nativeImage, shell, ipcMain } from "electron";
 import { spawn, ChildProcess } from "child_process";
 import * as path from "path";
 
@@ -9,10 +9,13 @@ let tray: Tray | null = null;
 const isDev = process.env.NODE_ENV !== "production";
 
 function startBackend(): void {
-  const python = process.env.NERO_PYTHON || "python";
-  const backendPath = path.join(__dirname, "..", "..", "backend", "main.py");
+  const root = path.join(__dirname, "..", "..");
+  const venvPython = process.platform === "win32"
+    ? path.join(root, ".venv", "Scripts", "python.exe")
+    : path.join(root, ".venv", "bin", "python");
+  const python = process.env.NERO_PYTHON || venvPython;
   backend = spawn(python, ["-m", "backend.main"], {
-    cwd: path.join(__dirname, "..", ".."),
+    cwd: root,
     stdio: "inherit",
   });
   backend.on("exit", () => {
@@ -76,6 +79,7 @@ function createTray(): void {
 }
 
 app.whenReady().then(() => {
+  ipcMain.handle("nero:ping", () => "pong");
   startBackend();
   createWindow();
   createTray();

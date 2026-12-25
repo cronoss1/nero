@@ -25,13 +25,22 @@ export default function Tarefas() {
   }
 
   async function handleStatus(task: Task, status: (typeof STATUSES)[number]) {
-    await api.updateTask(task.id, { status });
-    load();
+    try {
+      await api.updateTask(task.id, { status });
+      load();
+    } catch (err) {
+      setError((err as Error).message);
+    }
   }
 
   async function handleDelete(id: number) {
-    await api.deleteTask(id);
-    load();
+    if (!window.confirm("Excluir esta tarefa?")) return;
+    try {
+      await api.deleteTask(id);
+      load();
+    } catch (err) {
+      setError((err as Error).message);
+    }
   }
 
   return (

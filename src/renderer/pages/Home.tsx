@@ -6,18 +6,32 @@ export default function Home() {
   const [summary, setSummary] = useState<HomeSummary | null>(null);
   const [error, setError] = useState("");
 
-  useEffect(() => {
+  function load() {
+    setError("");
     api.homeSummary()
       .then(setSummary)
       .catch(() => setError("Backend não conectado. Verifique se o NERO foi iniciado."));
+  }
+
+  useEffect(() => {
+    load();
   }, []);
 
-  if (error) return <p className="error">{error}</p>;
+  if (error) {
+    return (
+      <section>
+        <h1>Home</h1>
+        <p className="error">{error}</p>
+        <button onClick={load}>Tentar de novo</button>
+      </section>
+    );
+  }
   if (!summary) return <p>Carregando...</p>;
 
   return (
     <section>
       <h1>Home</h1>
+      <button onClick={load}>Atualizar</button>
       <p className="muted">
         {summary.counts.total} tarefa(s) · {summary.counts.pending} pendente(s) ·{" "}
         {summary.counts.in_progress} em andamento · {summary.counts.overdue} atrasada(s)

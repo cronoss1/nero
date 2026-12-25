@@ -1,7 +1,7 @@
 # PROGRESSO — NERO
 
 **Atualizado em:** 24/12/2026
-**Versão atual do sistema:** 0.1 — Fase 1 concluída (menu no terminal, tarefas, chat, planejador e distrações funcionando)
+**Versão atual do sistema:** 0.2 — Fase 2 concluída (interface simples completa, 6 abas funcionando)
 **Regra de custo:** zero além das assinaturas de IA já pagas (tudo via OpenCode, voz local)
 
 ---
@@ -25,10 +25,10 @@ respondem por API, sem precisar abrir a janela do Electron.
 
 ### Fase 2 — Interface simples completa
 Documentação: `Docs/05-FASE-2.md` · Progresso só desta fase: `PROGRESSO-FASE-2.md`
-- [ ] 2.1 Páginas `Planejador`, `Nero` (chat), `Distrações` e `Configurações` implementadas
-- [ ] 2.2 `main.ts`: usar o Python do `.venv` e remover variável `backendPath` não usada
-- [ ] 2.3 `preload.ts`: usar o `ping` ou remover a ponte não usada
-- [ ] 2.4 Conferir as 6 abas funcionando com o backend
+- [x] 2.1 Páginas `Planejador`, `Nero` (chat), `Distrações` e `Configurações` implementadas
+- [x] 2.2 `main.ts`: usar o Python do `.venv` e remover variável `backendPath` não usada
+- [x] 2.3 `preload.ts`: usar o `ping` ou remover a ponte não usada
+- [x] 2.4 Conferir as 6 abas funcionando com o backend
 
 ### Fase 3 — Interface final, bonita e completa
 - [ ] 3.1 Visual refeito (tema, layout, componentes)
