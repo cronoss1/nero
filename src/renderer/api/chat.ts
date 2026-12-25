@@ -3,6 +3,16 @@ import { request } from "./client";
 export interface Conversation {
   id: number;
   title: string;
+  task_id: number | null;
+  created_at?: string;
+  message_count?: number;
+}
+
+export interface ChatMessage {
+  id: number;
+  role: "user" | "assistant";
+  content: string;
+  created_at: string;
 }
 
 export interface MessageInput {
@@ -16,8 +26,27 @@ export interface ChatAnswer {
   answer: string;
 }
 
-export function createConversation(): Promise<Conversation> {
-  return request<Conversation>("/chat/conversations", { method: "POST" });
+export function createConversation(body?: {
+  title?: string;
+  task_id?: number | null;
+}): Promise<Conversation> {
+  return request<Conversation>("/chat/conversations", {
+    method: "POST",
+    body: JSON.stringify(body || {}),
+  });
+}
+
+export function listConversations(taskId?: number): Promise<Conversation[]> {
+  const qs = taskId ? `?task_id=${taskId}` : "";
+  return request<Conversation[]>(`/chat/conversations${qs}`);
+}
+
+export function getMessages(conversationId: number): Promise<ChatMessage[]> {
+  return request<ChatMessage[]>(`/chat/conversations/${conversationId}/messages`);
+}
+
+export function deleteConversation(conversationId: number): Promise<void> {
+  return request<void>(`/chat/conversations/${conversationId}`, { method: "DELETE" });
 }
 
 export function sendMessage(

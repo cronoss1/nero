@@ -1,5 +1,5 @@
 import { app, BrowserWindow, Tray, Menu, nativeImage, shell, ipcMain } from "electron";
-import { spawn, ChildProcess } from "child_process";
+import { spawn, ChildProcess, execFileSync } from "child_process";
 import * as path from "path";
 
 let mainWindow: BrowserWindow | null = null;
@@ -7,6 +7,37 @@ let backend: ChildProcess | null = null;
 let tray: Tray | null = null;
 
 const isDev = process.env.NODE_ENV !== "production";
+
+function isAdmin(): boolean {
+  if (process.platform !== "win32") return true;
+  try {
+    const out = execFileSync(
+      "powershell",
+      [
+        "-NoProfile",
+        "-Command",
+        "([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)",
+      ],
+      { encoding: "utf8", timeout: 10000 },
+    );
+    return out.trim().toLowerCase() === "true";
+  } catch {
+    return false;
+  }
+}
+
+function elevate(): boolean {
+  if (process.env.NERO_ELEVATED === "1" || isAdmin()) return false;
+  try {
+    process.env.NERO_ELEVATED = "1";
+    const script =
+      `Start-Process -FilePath '${process.execPath}' -Verb RunAs -WorkingDirectory '${process.cwd()}'`;
+    spawn("powershell", ["-NoProfile", "-Command", script], { detached: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function startBackend(): void {
   const root = path.join(__dirname, "..", "..");
@@ -79,6 +110,7 @@ function createTray(): void {
 }
 
 app.whenReady().then(() => {
+  if (elevate()) return; // relançado como administrador (UAC)
   ipcMain.handle("nero:ping", () => "pong");
   startBackend();
   createWindow();

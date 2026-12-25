@@ -14,9 +14,34 @@ class MessageIn(BaseModel):
     model: str | None = None
 
 
+class ConversationIn(BaseModel):
+    title: str = "Nova conversa"
+    task_id: int | None = None
+
+
+@router.get("/conversations")
+def list_conversations(task_id: int | None = None):
+    return brain.list_conversations(task_id=task_id)
+
+
 @router.post("/conversations", status_code=201)
-def create_conversation():
-    return brain.create_conversation()
+def create_conversation(body: ConversationIn | None = None):
+    body = body or ConversationIn()
+    return brain.create_conversation(title=body.title, task_id=body.task_id)
+
+
+@router.get("/conversations/{conversation_id}/messages")
+def get_messages(conversation_id: int):
+    messages = brain.get_messages(conversation_id)
+    if messages is None:
+        raise HTTPException(status_code=404, detail="Conversa não encontrada.")
+    return messages
+
+
+@router.delete("/conversations/{conversation_id}", status_code=204)
+def delete_conversation(conversation_id: int):
+    if not brain.delete_conversation(conversation_id):
+        raise HTTPException(status_code=404, detail="Conversa não encontrada.")
 
 
 @router.post("/conversations/{conversation_id}/messages")

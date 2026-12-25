@@ -16,8 +16,9 @@ export default function Tarefas() {
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();
+    if (!title.trim()) return;
     try {
-      await api.createTask({ title, priority, due_date: dueDate || null });
+      await api.createTask({ title: title.trim(), priority, due_date: dueDate || null });
       setTitle(""); setDueDate(""); load();
     } catch (err) {
       setError((err as Error).message);
@@ -49,7 +50,13 @@ export default function Tarefas() {
       {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleCreate} className="task-form">
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Nova tarefa..." required />
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Nova tarefa..."
+          required
+          autoFocus
+        />
         <select value={priority} onChange={(e) => setPriority(e.target.value as typeof priority)}>
           {PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
         </select>

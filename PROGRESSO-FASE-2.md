@@ -59,6 +59,16 @@
       do instalador falhou como na Fase 1 — falta de privilégio de link
       simbólico; o app funciona sem assinatura).
 
+## Correções após o primeiro teste (25/12/2026)
+
+- [x] CORS: `backend/main.py` sem `CORSMiddleware` — preflight `OPTIONS` dava 405 e o fetch falhava.
+- [x] Chat sem histórico: ao abrir a aba, criava conversa nova e nunca carregava as salvas.
+      Agora há `GET /chat/conversations`, `GET .../messages` e `DELETE .../{id}`,
+      migration `002_conversations_task.sql` (conversa vinculada à tarefa) e
+      lista de histórico na aba NERO, com filtro por tarefa e botão Apagar.
+- [x] Distrações sem administrador: `main.ts` agora relança o app como administrador (UAC).
+- [x] Tarefas: campo de nova tarefa com foco automático ao abrir a aba.
+
 ## Erros encontrados
 
 | Data | Etapa | O que tentou | Erro |
