@@ -26,13 +26,30 @@ function isAdmin(): boolean {
   }
 }
 
+function electronProcessCount(): number {
+  try {
+    const out = execFileSync(
+      "tasklist",
+      ["/FI", "IMAGENAME eq electron.exe", "/NH"],
+      { encoding: "utf8", timeout: 10000 },
+    );
+    return out.split(/\r?\n/).filter((line) => line.includes("electron.exe")).length;
+  } catch {
+    return 0;
+  }
+}
+
 function elevate(): boolean {
   if (process.env.NERO_ELEVATED === "1" || isAdmin()) return false;
   try {
-    process.env.NERO_ELEVATED = "1";
+    // Sem o argumento "." o Electron abre o app padrão, não o NERO.
     const script =
-      `Start-Process -FilePath '${process.execPath}' -Verb RunAs -WorkingDirectory '${process.cwd()}'`;
-    spawn("powershell", ["-NoProfile", "-Command", script], { detached: true });
+      `$env:NERO_ELEVATED='1'; Start-Process -FilePath '${process.execPath}' ` +
+      `-ArgumentList '.' -Verb RunAs -WorkingDirectory '${process.cwd()}'`;
+    spawn("powershell", ["-NoProfile", "-Command", script], {
+      detached: true,
+      stdio: "ignore",
+    });
     return true;
   } catch {
     return false;
@@ -76,7 +93,11 @@ function createWindow(): void {
   });
 
   if (isDev) {
-    mainWindow.loadURL("http://localhost:5173").catch(() => {});
+    // Se a porta 5173 estiver ocupada, o Vite sobe em 5174: tenta as duas.
+    const win = mainWindow;
+    win.loadURL("http://localhost:5173").catch(() => {
+      win.loadURL("http://localhost:5174").catch(() => {});
+    });
   } else {
     mainWindow.loadFile(path.join(__dirname, "..", "renderer", "index.html"));
   }
@@ -110,7 +131,21 @@ function createTray(): void {
 }
 
 app.whenReady().then(() => {
-  if (elevate()) return; // relançado como administrador (UAC)
+  if (elevate()) {
+    // Espera o UAC: se o processo elevado subir, este processo sai;
+    // se o usuário cancelar, este continua sem administrador.
+    setTimeout(() => {
+      if (electronProcessCount() > 1) {
+        app.quit();
+      } else {
+        ipcMain.handle("nero:ping", () => "pong");
+        startBackend();
+        createWindow();
+        createTray();
+      }
+    }, 3000);
+    return;
+  }
   ipcMain.handle("nero:ping", () => "pong");
   startBackend();
   createWindow();
